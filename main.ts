@@ -44,15 +44,18 @@ function save() {
   try {
     const tx = db.transaction("game", "readwrite");
     tx.objectStore("game").put(state, 1);
+    document.body.dataset.saved = "false";
     pending++;
     tx.oncomplete = () => {
       pending--;
+      if (!pending) document.body.dataset.saved = "true";
       el("warning").textContent = "";
     };
     tx.onabort = () => {
       pending--;
       warning();
     };
+    tx.commit?.();
   } catch {
     warning();
   }

@@ -58,6 +58,27 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await click("#note");
     await click("#digits button:first-child");
+    await page.waitForSelector(".selected .notes");
+    await page.waitForSelector('body[data-saved="true"]');
+    const stored = await page.evaluate(
+      async () =>
+        new Promise((resolve, reject) => {
+          const req = indexedDB.open("tectonic");
+          req.onerror = reject;
+          req.onsuccess = () => {
+            const db = req.result;
+            const read = db.transaction("game").objectStore("game").get(1);
+            read.onerror = reject;
+            read.onsuccess = () => {
+              const data = read.result;
+              const game = data.games[data.current];
+              resolve([data.current, ...game.notes[game.selected]]);
+              db.close();
+            };
+          };
+        }),
+    );
+    assert.deepEqual(stored, [p.id, 1]);
     await page.reload();
     await page.waitForSelector(".notes");
     await click("#undo");
