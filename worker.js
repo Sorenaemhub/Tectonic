@@ -26,6 +26,9 @@ self.onfetch = (e) =>
       return (
         (await c.match(
           e.request.mode === "navigate" ? "./index.html" : e.request,
+          // Only build-time static assets are stored. Match by URL across
+          // differences in Origin headers between precache and module loads.
+          { ignoreVary: true },
         )) || fetch(e.request)
       );
     })(),

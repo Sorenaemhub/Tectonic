@@ -415,6 +415,15 @@ async function cache() {
   check();
   reg.onupdatefound = check;
   const active = (await navigator.serviceWorker.ready).active!;
+  if (!navigator.serviceWorker.controller) {
+    await new Promise<void>((resolve) =>
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => resolve(),
+        { once: true },
+      ),
+    );
+  }
   const channel = new MessageChannel();
   channel.port1.onmessage = (e) => {
     el("offline").textContent = e.data
