@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="da">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Tectonic</title>
+  <link rel="manifest" href="./manifest.webmanifest" /><link
+    rel="icon"
+    href="./192.png"
+  /><link rel="stylesheet" href="./style.css" />
+  <header>
+    <img width="36" src="./192.png" alt="" />Tectonic<span></span
+    ><button id="help" aria-label="Hjælp">?</button
+    ><button id="settings" aria-label="Indstillinger">⚙</button>
+  </header>
+  <main>
+    <div id="warning" role="alert"></div>
+    <section>
+      <strong id="level"></strong><small id="code"></small><span></span
+      ><button id="new">＋ Nyt spil</button>
+    </section>
+    <div id="board"></div>
+    <div id="message" role="status">Indlæser …</div>
+    <nav id="digits"></nav>
+    <nav id="actions">
+      <button id="undo">Fortryd</button><button id="erase">Slet</button
+      ><button id="note">Noter</button><button id="hint">Hint</button
+      ><button id="check">Kontrollér</button>
+    </nav>
+    <footer>
+      <span id="offline">Offline ikke klar</span
+      ><button hidden id="update">Opdatér</button
+      ><button id="reset">Nulstil</button>
+    </footer>
+  </main>
+  <dialog>
+    <form method="dialog"><button aria-label="Luk">×</button></form>
+    <article></article>
+  </dialog>
+  <script type="module" src="./main.ts"></script>
+</html>

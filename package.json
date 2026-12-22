@@ -1,0 +1,23 @@
+{
+  "name": "tectonic",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc --noEmit --target es2022 --module esnext --moduleResolution bundler main.ts && vite build --base=./ && node build.mjs",
+    "dev": "vite",
+    "preview": "vite preview --base=/Tectonic/ --host 127.0.0.1 --port 4180 --strictPort",
+    "e2e": "node browser.mjs && node resilience.mjs",
+    "validate": "python3 tools/validate.py",
+    "lint": "prettier --check \"*.ts\" \"*.mjs\" worker.js style.css index.html"
+  },
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
