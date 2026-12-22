@@ -37,9 +37,7 @@ const server = createServer((req, res) => {
   }
 });
 server.listen(4175, "127.0.0.1");
-const browser = await chromium.launch(
-  process.env.CI ? {} : { channel: "chrome" },
-);
+const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage();
   page.setDefaultTimeout(8000);
@@ -91,6 +89,11 @@ try {
   await broken.getByText("Offline ikke tilgængelig").waitFor();
   await broken.waitForSelector(".cell");
   console.log("Missing cache entry OK");
+} catch (error) {
+  console.error(
+    "::error::" + String(error.stack).slice(0, 1400).replaceAll("\n", " | "),
+  );
+  throw error;
 } finally {
   await browser.close();
   server.close();

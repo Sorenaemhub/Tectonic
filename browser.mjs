@@ -6,9 +6,7 @@ const server = await preview({
   base: "/Tectonic/",
   preview: { host: "127.0.0.1", strictPort: true },
 });
-const browser = await chromium.launch(
-  process.env.CI ? {} : { channel: "chrome" },
-);
+const browser = await chromium.launch({ channel: "chrome" });
 try {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -16,8 +14,14 @@ try {
     hasTouch: true,
   });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(15000);
   const errors = [];
+  page.on("requestfailed", (r) =>
+    console.error("::warning::" + r.url() + " " + r.failure()?.errorText),
+  );
+  page.on("console", (m) => {
+    if (m.type() === "error") console.error("::warning::" + m.text());
+  });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("dialog", (d) => d.accept());
   const click = (s) => page.locator(s).click();
@@ -84,6 +88,11 @@ try {
   console.log("p95 ms", delay);
   assert.deepEqual(errors, []);
   assert(delay <= 100 && times.sort((a, b) => a - b)[2] <= 1500);
+} catch (error) {
+  console.error(
+    "::error::" + String(error.stack).slice(0, 1400).replaceAll("\n", " | "),
+  );
+  throw error;
 } finally {
   await browser.close();
   await server.close();

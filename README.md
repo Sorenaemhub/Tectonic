@@ -25,7 +25,7 @@ npm run e2e
 npm run preview
 ```
 
-Brug Chrome lokalt til browsertest. CI bruger Playwright Chromium. Åbn http://127.0.0.1:4180/Tectonic/ for at teste produktionsudgaven. Bygget danner også Tectonic.html til direkte lokal brug med separat lager. Installation kræver webudgaven. Brug npm run dev til udvikling uden offlinefunktion.
+Brug Chrome lokalt til browsertest. CI bruger Chrome via Playwright. Åbn http://127.0.0.1:4180/Tectonic/ for at teste produktionsudgaven. Bygget danner også Tectonic.html til direkte lokal brug med separat lager. Installation kræver webudgaven. Brug npm run dev til udvikling uden offlinefunktion.
 
 ## Opgaver
 
